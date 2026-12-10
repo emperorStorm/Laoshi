@@ -61,7 +61,7 @@ func integrationServer(t *testing.T) (*httptest.Server, *pgxpool.Pool) {
 	if err = migrations.Up(ctx, parsed.String()); err != nil {
 		t.Fatalf("repeat migrations: %v", err)
 	}
-	cfg := platform.Config{TokenTTL: time.Hour, BodyLimit: 8 << 20, PhotoLimit: 6 << 20, ClockSkew: 5 * time.Minute}
+	cfg := platform.Config{BodyLimit: 8 << 20, PhotoLimit: 6 << 20, ClockSkew: 5 * time.Minute}
 	logger := slog.New(slog.NewTextHandler(io.Discard, nil))
 	server := httptest.NewServer(platform.Middleware(cfg, logger, New(pool, cfg, logger).Routes()))
 	t.Cleanup(server.Close)
@@ -202,6 +202,37 @@ func TestPostgresSyncAndAuth(t *testing.T) {
 	}
 	callAPI(t, base, a.Token, "POST", "/api/v1/auth/logout", nil, 204)
 	callAPI(t, base, a.Token, "GET", "/api/v1/auth/me", nil, 401)
+}
+
+func TestSessionPermanentAndRotation(t *testing.T) {
+	server, pool := integrationServer(t)
+	base := server.URL
+	first := registerTest(t, base, "轮换用户")
+	login := callAPI(t, base, "", "POST", "/api/v1/auth/login", credentials{Username: "轮换用户", Password: "password123", DeviceID: "desktop"}, 200)
+	var token string
+	var expiresAt int64
+	json.Unmarshal(login["token"], &token)
+	json.Unmarshal(login["expiresAt"], &expiresAt)
+	if token == "" || expiresAt < time.Now().Add(50*365*24*time.Hour).UnixMilli() {
+		t.Fatalf("session is not permanent: %s", login)
+	}
+	// 同设备重新登录轮换旧令牌
+	callAPI(t, base, first.Token, "GET", "/api/v1/auth/me", nil, 401)
+	callAPI(t, base, token, "GET", "/api/v1/auth/me", nil, 200)
+	// 历史上已到期的令牌仍要求重新登录
+	if _, err := pool.Exec(context.Background(), `UPDATE identity.sessions SET expires_at=$1 WHERE user_id=$2 AND revoked_at IS NULL`, time.Now().Add(-time.Minute).UnixMilli(), first.User.ID); err != nil {
+		t.Fatal(err)
+	}
+	expired := callAPI(t, base, token, "GET", "/api/v1/auth/me", nil, 401)
+	if !bytes.Contains(expired["error"], []byte("token_expired")) {
+		t.Fatalf("expired session contract: %s", expired)
+	}
+	// 登录后登出立即吊销
+	again := callAPI(t, base, "", "POST", "/api/v1/auth/login", credentials{Username: "轮换用户", Password: "password123", DeviceID: "desktop"}, 200)
+	var fresh string
+	json.Unmarshal(again["token"], &fresh)
+	callAPI(t, base, fresh, "POST", "/api/v1/auth/logout", nil, 204)
+	callAPI(t, base, fresh, "GET", "/api/v1/auth/me", nil, 401)
 }
 
 func TestRealMobileClientContract(t *testing.T) {

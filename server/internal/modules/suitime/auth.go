@@ -209,6 +209,9 @@ func (s *Service) login(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, response)
 }
 
+// 会话不做时间过期，靠同设备重新登录轮换和登出/解绑吊销收敛。
+const permanentSessionTTL = 100 * 365 * 24 * time.Hour
+
 func (s *Service) createSession(ctx context.Context, tx pgx.Tx, user cloudUser, input credentials) (map[string]any, error) {
 	token, err := newToken()
 	if err != nil {
@@ -216,7 +219,13 @@ func (s *Service) createSession(ctx context.Context, tx pgx.Tx, user cloudUser, 
 	}
 	now := time.Now()
 	nowMS := now.UnixMilli()
-	expiresAt := now.Add(s.config.TokenTTL).UnixMilli()
+	expiresAt := now.Add(permanentSessionTTL).UnixMilli()
+	if _, err = tx.Exec(ctx, `
+		UPDATE identity.sessions SET revoked_at = $3
+		WHERE user_id = $1 AND device_id = $2 AND revoked_at IS NULL`,
+		user.ID, input.DeviceID, nowMS); err != nil {
+		return nil, err
+	}
 	if _, err = tx.Exec(ctx, `
 		INSERT INTO identity.sessions(token_hash, user_id, device_id, created_at, expires_at, last_used_at)
 		VALUES($1, $2, $3, $4, $5, $4)`, tokenDigest(token), user.ID, input.DeviceID, nowMS, expiresAt); err != nil {

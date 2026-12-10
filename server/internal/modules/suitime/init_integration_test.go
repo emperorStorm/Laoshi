@@ -97,7 +97,7 @@ func TestPostgresInitResumeAndIsolation(t *testing.T) {
 		t.Fatalf("partial snapshot leaked: %d %d %v", entities, changes, err)
 	}
 	// 新服务实例只复用数据库，模拟进程重启和上传响应丢失。
-	cfg := platform.Config{TokenTTL: time.Hour, BodyLimit: 8 << 20, PhotoLimit: 6 << 20, ClockSkew: 5 * time.Minute}
+	cfg := platform.Config{BodyLimit: 8 << 20, PhotoLimit: 6 << 20, ClockSkew: 5 * time.Minute}
 	restarted := httptest.NewServer(platform.Middleware(cfg, slog.New(slog.NewTextHandler(io.Discard, nil)), New(pool, cfg, slog.New(slog.NewTextHandler(io.Discard, nil))).Routes()))
 	defer restarted.Close()
 	base = restarted.URL
