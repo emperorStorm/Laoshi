@@ -30,7 +30,7 @@ type syncChange struct {
 
 var entityFields = map[string]map[string]bool{
 	"category":           {"name": true, "color": true, "icon": true, "sortOrder": true},
-	"task":               {"title": true, "categoryId": true, "plannedDate": true, "plannedTime": true, "plannedEndTime": true, "scheduleKind": true, "priority": true, "repeatRule": true, "occurrenceOverrides": true, "reminderOffsets": true, "sortOrder": true, "parentTaskId": true, "status": true, "failureReason": true, "notes": true, "completedAt": true},
+	"task":               {"title": true, "categoryId": true, "plannedDate": true, "plannedTime": true, "plannedEndTime": true, "scheduleKind": true, "priority": true, "repeatRule": true, "occurrenceOverrides": true, "reminderOffsets": true, "sortOrder": true, "parentTaskId": true, "status": true, "progress": true, "failureReason": true, "notes": true, "completedAt": true},
 	"anniversary":        {"kind": true, "title": true, "date": true, "notes": true, "pinned": true, "theme": true, "photos": true, "coverIndex": true},
 	"anniversary_record": {"anniversaryId": true, "date": true, "notes": true, "confirmedAt": true, "title": true, "kind": true, "originalDate": true},
 	"setting":            {"value": true},
@@ -126,7 +126,7 @@ func validateFields(entity string, data map[string]any, deleted bool, updatedAt,
 	}
 	defaults := map[string]map[string]any{
 		"category":           {"icon": "tags", "sortOrder": json.Number("0")},
-		"task":               {"scheduleKind": "all_day", "priority": "not_urgent_not_important", "repeatRule": `{"kind":"none"}`, "occurrenceOverrides": "{}", "reminderOffsets": []any{}, "sortOrder": json.Number("0"), "notes": ""},
+		"task":               {"scheduleKind": "all_day", "priority": "not_urgent_not_important", "repeatRule": `{"kind":"none"}`, "occurrenceOverrides": "{}", "reminderOffsets": []any{}, "sortOrder": json.Number("0"), "progress": json.Number("0"), "notes": ""},
 		"anniversary":        {"notes": "", "pinned": false, "theme": "sky", "photos": []any{}, "coverIndex": json.Number("0")},
 		"anniversary_record": {"notes": ""},
 	}
@@ -161,6 +161,12 @@ func validateFields(entity string, data map[string]any, deleted bool, updatedAt,
 		}
 	}
 	if entity == "task" {
+		if value := data["progress"]; value != nil {
+			n, ok := integer(value)
+			if !ok || n < 0 || n > 100 {
+				return fmt.Errorf("字段 progress 必须为 0 至 100 的整数")
+			}
+		}
 		for key, options := range map[string][]string{
 			"scheduleKind": {"all_day", "point", "range"},
 			"status":       {"todo", "done", "failed"},
@@ -291,6 +297,12 @@ func validateTaskJSON(data map[string]any) error {
 		}
 		if value := item["status"]; value != nil && !oneOf(value, "todo", "done", "failed") {
 			return fmt.Errorf("重复事项状态无效")
+		}
+		if value := item["progress"]; value != nil {
+			n, ok := integer(value)
+			if !ok || n < 0 || n > 100 {
+				return fmt.Errorf("重复事项进度无效")
+			}
 		}
 		for _, key := range []string{"title", "notes", "failureReason"} {
 			if value := item[key]; value != nil && !isString(value) {
