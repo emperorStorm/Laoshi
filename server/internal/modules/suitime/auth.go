@@ -103,10 +103,11 @@ func (s *Service) authenticate(next http.Handler) http.Handler {
 		}
 		var userID string
 		now := time.Now().UnixMilli()
+		// 会话不按时间失效，仅校验吊销状态。
 		err := s.pool.QueryRow(r.Context(), `
 			UPDATE identity.sessions
 			SET last_used_at = $2
-			WHERE token_hash = $1 AND revoked_at IS NULL AND expires_at > $2
+			WHERE token_hash = $1 AND revoked_at IS NULL
 			RETURNING user_id::text`, tokenDigest(token), now).Scan(&userID)
 		if err != nil {
 			if errors.Is(err, pgx.ErrNoRows) {

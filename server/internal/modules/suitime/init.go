@@ -69,7 +69,7 @@ func (s *Service) initTx(w http.ResponseWriter, r *http.Request, id initIdentity
 		return nil, "", false
 	}
 	var device string
-	err = tx.QueryRow(ctx, `SELECT device_id FROM identity.sessions WHERE token_hash=$1 AND user_id=$2 AND revoked_at IS NULL AND expires_at>$3`, tokenDigest(readBearer(r.Header.Get("Authorization"))), userID, time.Now().UnixMilli()).Scan(&device)
+	err = tx.QueryRow(ctx, `SELECT device_id FROM identity.sessions WHERE token_hash=$1 AND user_id=$2 AND revoked_at IS NULL`, tokenDigest(readBearer(r.Header.Get("Authorization"))), userID).Scan(&device)
 	if errors.Is(err, pgx.ErrNoRows) || err == nil && device != id.DeviceID {
 		tx.Rollback(ctx)
 		fail(w, 404, "init_not_found", "初始化会话不存在")

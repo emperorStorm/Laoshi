@@ -219,14 +219,11 @@ func TestSessionPermanentAndRotation(t *testing.T) {
 	// 同设备重新登录轮换旧令牌
 	callAPI(t, base, first.Token, "GET", "/api/v1/auth/me", nil, 401)
 	callAPI(t, base, token, "GET", "/api/v1/auth/me", nil, 200)
-	// 历史上已到期的令牌仍要求重新登录
+	// 历史上因 30 天 TTL 过期的未吊销会话继续有效
 	if _, err := pool.Exec(context.Background(), `UPDATE identity.sessions SET expires_at=$1 WHERE user_id=$2 AND revoked_at IS NULL`, time.Now().Add(-time.Minute).UnixMilli(), first.User.ID); err != nil {
 		t.Fatal(err)
 	}
-	expired := callAPI(t, base, token, "GET", "/api/v1/auth/me", nil, 401)
-	if !bytes.Contains(expired["error"], []byte("token_expired")) {
-		t.Fatalf("expired session contract: %s", expired)
-	}
+	callAPI(t, base, token, "GET", "/api/v1/auth/me", nil, 200)
 	// 登录后登出立即吊销
 	again := callAPI(t, base, "", "POST", "/api/v1/auth/login", credentials{Username: "轮换用户", Password: "password123", DeviceID: "desktop"}, 200)
 	var fresh string
