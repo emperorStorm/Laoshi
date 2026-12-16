@@ -1,3 +1,12 @@
+export interface WorkDownloadItem {
+  label: string
+  url: string
+}
+
+export type WorkDownload =
+  | { status: 'available'; items: WorkDownloadItem[]; note: string }
+  | { status: 'soon' | 'unavailable'; note: string }
+
 export interface Work {
   slug: string
   nameZh: string
@@ -17,6 +26,5 @@ export interface Work {
   logo: string
   logoAlt: string
   shots: { src: string; alt: string; width: number; height: number }[]
-  links: { repo: string; releases: string; demo: string | null }
-  download: { status: 'available' | 'source' | 'soon'; label: string; url: string; note: string }
+  download: WorkDownload
 }

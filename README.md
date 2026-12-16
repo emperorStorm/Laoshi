@@ -4,7 +4,7 @@
 >
 > Keep learning. Connect through dialogue.
 
-师说是一个围绕终身学习、分享与沟通的个人作品门户。我们相信“学无止境，彼此为师；认真倾听，让理解发生。”，希望通过软件作品分享探索所得，让使用体验与交流反馈成为继续学习的起点。门户介绍和索引课思库、智链中枢、岁岁时光、岁音、岁岁食光小厨房与岁影，提供作品详情、下载与源码入口。
+师说是一个围绕终身学习、分享与沟通的个人作品门户。我们相信“学无止境，彼此为师；认真倾听，让理解发生。”，希望通过软件作品分享探索所得，让使用体验与交流反馈成为继续学习的起点。门户介绍和索引课思库、智链中枢、岁岁时光、岁音、岁岁食光小厨房、岁影与滑溜溜，提供作品详情与安装包下载入口。
 
 工程名为 `laoshi`，正式域名为 https://laoshi.chat；域名中的 chat 承载以诚对话的理念，当前门户不提供站内聊天功能。项目目录名为 `Laoshi`，GitHub 仓库地址为 https://github.com/emperorStorm/Laoshi.git。
 
@@ -30,7 +30,7 @@ npm run preview
 
 生产产物位于 `dist/`，预览默认地址为 `http://127.0.0.1:4173`。预览服务器遵循静态目录规则，不存在的页面返回 HTTP 404。
 
-构建会执行类型检查、内容校验、SSG 和资源完整性检查，生成首页、关于页、六个作品详情页、404、robots.txt 与 sitemap.xml。页面正文无需 JavaScript 即可阅读；分类筛选、移动菜单与快捷预览由 Vue 增强。
+构建会执行类型检查、内容校验、SSG 和资源完整性检查，生成首页、关于页、七个作品详情页、404、robots.txt 与 sitemap.xml。页面正文无需 JavaScript 即可阅读；分类筛选、移动菜单与快捷预览由 Vue 增强。
 
 ## 打包部署
 
@@ -66,10 +66,10 @@ SITE_URL=https://laoshi.chat RELEASE_ID=20261022-001 npm run package:deploy
 
 ## 内容维护
 
-- 修改 [content/works.ts](content/works.ts) 维护作品、版本、能力和下载链接；类型在 `content/types.ts`。
+- 修改 [content/works.ts](content/works.ts) 维护作品、版本、能力和 OSS 下载项；类型在 `content/types.ts`。
 - 品牌图放 `public/brand/`，截图放 `public/shots/`，数据中使用根路径引用。
-- `available` 提供下载入口，`source` 提供源码，`soon` 只展示“即将开放”。
-- 图标、版本与下载状态沿用原型；未收录截图的作品保留真实空状态，安装包以作品自身的 Releases 为准。
+- `available` 必须提供平台下载项；`soon` 表示安装包准备中，`unavailable` 表示暂未提供。下载项只接受 `https://package.laoshi.chat` 的匿名直链，不展示源码或 GitHub 入口。
+- 未收录截图的作品保留真实空状态；更新安装包后先上传 OSS 并核对直链可下载，再更新版本与下载项。
 - 更新后重新构建并发布，不用修改数据库。
 
 ## 常用命令

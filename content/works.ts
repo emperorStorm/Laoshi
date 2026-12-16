@@ -1,9 +1,8 @@
 import type { Work } from './types'
 
-  const repo = (name: string) => `https://github.com/emperorStorm/${name}`;
-  const releases = (name: string) => `${repo(name)}/releases`;
+const oss = (path: string) => `https://package.laoshi.chat/${path}`
 
-  export const works: Work[] = [
+export const works: Work[] = [
     {
       slug: 'coscool',
       nameZh: '课思库',
@@ -30,16 +29,13 @@ import type { Work } from './types'
       logo: '/brand/coscool.svg',
       logoAlt: '课思库应用图标',
       shots: [],
-      links: {
-        repo: repo('coscool'),
-        releases: releases('coscool'),
-        demo: 'https://emperorStorm.github.io/coscool/prototype/'
-      },
       download: {
         status: 'available',
-        label: '下载',
-        url: releases('coscool'),
-        note: '前往 GitHub Releases 查看可用版本'
+        items: [
+          { label: 'Windows x64 安装程序', url: oss('coscool/releases/v0.2.3/_0.2.3_x64-setup.exe') },
+          { label: 'macOS（Apple 芯片）', url: oss('coscool/releases/v0.2.3/_0.2.3_aarch64.app.tar.gz') }
+        ],
+        note: 'Windows 与 macOS 安装包由本站直接提供。'
       }
     },
     {
@@ -68,23 +64,16 @@ import type { Work } from './types'
       logo: '/brand/linkwisehub.svg',
       logoAlt: '智链中枢应用图标',
       shots: [],
-      links: {
-        repo: repo('LinkwiseHub'),
-        releases: releases('LinkwiseHub'),
-        demo: null
-      },
       download: {
-        status: 'source',
-        label: '获取源码',
-        url: repo('LinkwiseHub'),
-        note: '首版为服务端与后台，请从仓库获取源码'
+        status: 'unavailable',
+        note: '当前以 Web 服务形式提供，暂无可下载安装包。'
       }
     },
     {
       slug: 'sui-time',
       nameZh: '岁岁时光',
       nameEn: 'sui-time',
-      version: '0.7.10',
+      version: '0.7.15',
       category: 'desktop',
       categoryLabel: '桌面端',
       localFirst: true,
@@ -111,16 +100,14 @@ import type { Work } from './types'
         { src: '/shots/sui-time-month.png', alt: '岁岁时光我的一月界面', width: 1360, height: 900 },
         { src: '/shots/sui-time-anniversary.png', alt: '岁岁时光纪念日界面', width: 1360, height: 900 }
       ],
-      links: {
-        repo: repo('sui-time'),
-        releases: releases('sui-time'),
-        demo: 'https://emperorStorm.github.io/sui-time/'
-      },
       download: {
         status: 'available',
-        label: '下载',
-        url: releases('sui-time'),
-        note: '安装包以 GitHub Releases 为准；在线原型为浏览器演示，数据只保存在本地。'
+        items: [
+          { label: 'Windows x64 安装程序', url: oss('sui-time/releases/v0.7.15/_0.7.15_x64-setup.exe') },
+          { label: 'macOS（Apple 芯片）', url: oss('sui-time/releases/v0.7.15/_0.7.15_aarch64.app.tar.gz') },
+          { label: 'Android APK', url: oss('sui-time/releases/v0.7.15/sui-time-0.7.15-android.apk') }
+        ],
+        note: '提供 Windows、macOS 与 Android 安装包；数据优先保存在本机。'
       }
     },
     {
@@ -152,16 +139,9 @@ import type { Work } from './types'
         { src: '/shots/suimelody-home.png', alt: '岁音桌面端首页界面', width: 1280, height: 1099 },
         { src: '/shots/suimelody-mobile.png', alt: '岁音移动端首页界面', width: 375, height: 812 }
       ],
-      links: {
-        repo: repo('SuiMelody'),
-        releases: releases('SuiMelody'),
-        demo: null
-      },
       download: {
-        status: 'available',
-        label: '下载',
-        url: releases('SuiMelody'),
-        note: '前往 GitHub Releases 查看可用版本'
+        status: 'unavailable',
+        note: '当前暂未提供可下载的安装包。'
       }
     },
     {
@@ -193,16 +173,9 @@ import type { Work } from './types'
         { src: '/shots/kitchen-admin.png', alt: '岁岁食光小厨房后台界面', width: 1440, height: 900 },
         { src: '/shots/kitchen-mobile.png', alt: '岁岁食光小厨房移动端首页', width: 375, height: 812 }
       ],
-      links: {
-        repo: repo('suitime-kitchen'),
-        releases: releases('suitime-kitchen'),
-        demo: null
-      },
       download: {
         status: 'soon',
-        label: '即将开放',
-        url: repo('suitime-kitchen'),
-        note: '安装包准备中，可先查看源码'
+        note: '安装包准备中。'
       }
     },
     {
@@ -231,16 +204,50 @@ import type { Work } from './types'
       logo: '/brand/suivision.svg',
       logoAlt: '岁影应用图标',
       shots: [],
-      links: {
-        repo: repo('SuiVision'),
-        releases: releases('SuiVision'),
-        demo: null
-      },
       download: {
         status: 'available',
-        label: '下载',
-        url: releases('SuiVision'),
-        note: '前往 GitHub Releases 查看可用版本'
+        items: [
+          { label: 'Windows x64 安装程序', url: oss('suivision/releases/v0.2.1/_0.2.1_x64-setup.exe') },
+          { label: 'macOS（Apple 芯片）', url: oss('suivision/releases/v0.2.1/_0.2.1_aarch64.app.tar.gz') },
+          { label: 'macOS（Intel）', url: oss('suivision/releases/v0.2.1/_0.2.1_x64.app.tar.gz') }
+        ],
+        note: 'Windows 与 macOS 安装包由本站直接提供。'
+      }
+    },
+    {
+      slug: 'hualiuliu',
+      nameZh: '滑溜溜',
+      nameEn: 'HuaLiuLiu',
+      version: '1.3.29',
+      category: 'mobile',
+      categoryLabel: '移动端',
+      localFirst: true,
+      tagline: '只在选定应用中生效的安卓广告跳过助手',
+      summary: '滑溜溜是一款本地运行的安卓无障碍工具：在勾选的目标应用里识别短视频广告并自动上滑切走，也能完成汽水音乐看广告流程。识别模型随安装包内置，不申请联网权限，也不修改其他应用。',
+      features: [
+        '仅在勾选的目标应用中工作，不干扰其他应用',
+        '根据界面文字关键词识别短视频广告并自动上滑切走',
+        '无文字广告页可用内置模型做本地 OCR 补判',
+        '支持汽水音乐自动看广告流程',
+        '识别关键词与上滑间隔可在本机调整',
+        '清理后台后，可用一次性 ADB 或 Shizuku 授权自动恢复无障碍服务',
+        '未申请联网权限，识别模型与规则均随安装包内置',
+        '支持 Android 7.0 及以上，仅适配 arm64 设备'
+      ],
+      featureTags: ['自动跳过广告', '本地 OCR', '目标应用限定', '离线运行'],
+      platforms: ['Android'],
+      stack: ['Kotlin', 'Android', 'AccessibilityService', 'ONNX Runtime', 'PaddleOCR', 'Shizuku'],
+      accent: '#102040',
+      accentSoft: '#e6ebf2',
+      logo: '/brand/hualiuliu.png',
+      logoAlt: '滑溜溜应用图标',
+      shots: [],
+      download: {
+        status: 'available',
+        items: [
+          { label: 'Android APK', url: oss('hua-liuliu/HuaLiuLiu-v1.3.29.apk') }
+        ],
+        note: 'Android 7.0 及以上，仅支持 arm64 设备；安装包由本站直接提供。'
       }
     }
   ];

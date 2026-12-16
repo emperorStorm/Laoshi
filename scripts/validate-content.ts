@@ -9,12 +9,20 @@ for (const work of works) {
   seen.add(work.slug)
   for (const key of ['nameZh', 'nameEn', 'version', 'tagline', 'summary', 'logoAlt'] as const) assert(work[key].trim(), `${label} ${key} 不能为空`)
   assert(['desktop', 'mobile', 'service'].includes(work.category), `${label} category 无效`)
-  assert(['available', 'source', 'soon'].includes(work.download.status), `${label} download.status 无效`)
   assert(work.features.length && work.platforms.length && work.stack.length, `${label} 功能、平台和技术栈不能为空`)
-  for (const [key, value] of Object.entries({ ...work.links, download: work.download.url })) {
-    if (value === null) continue
-    const url = new URL(value)
-    assert(url.protocol === 'https:' && !url.username && !url.password, `${label} ${key} 必须是无凭据 HTTPS 地址`)
+  assert(!/github|获取源码|在线原型|前往仓库/i.test(JSON.stringify(work)), `${label} 不得包含 GitHub 或源码入口文案`)
+  const download = work.download
+  assert(['available', 'soon', 'unavailable'].includes(download.status), `${label} download.status 无效`)
+  assert(download.note.trim(), `${label} download.note 不能为空`)
+  if (download.status === 'available') {
+    assert(download.items.length, `${label} 可下载作品必须提供下载项`)
+    for (const item of download.items) {
+      assert(item.label.trim(), `${label} 下载项名称不能为空`)
+      const url = new URL(item.url)
+      assert(url.protocol === 'https:' && url.hostname === 'package.laoshi.chat', `${label} 下载地址必须使用 OSS HTTPS 域名`)
+      assert(!url.username && !url.password && !url.search && !url.hash, `${label} 下载地址不得包含凭据、查询或片段`)
+      assert(!/github\.(com|io)$/i.test(url.hostname), `${label} 下载地址不得指向 GitHub`)
+    }
   }
   for (const color of [work.accent, work.accentSoft]) assert(/^#[a-f0-9]{6}$/i.test(color), `${label} 颜色无效`)
   for (const image of [work.logo, ...work.shots.map(shot => shot.src)]) {
