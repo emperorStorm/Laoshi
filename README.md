@@ -60,7 +60,7 @@ SITE_URL=https://laoshi.chat RELEASE_ID=20261022-001 npm run package:deploy
 (cd server && go run ./cmd/api)
 ```
 
-默认监听 `127.0.0.1:8787`。公共认证为 `/api/v1/auth/register|login|logout|me`，岁岁时光同步为 `/api/v1/sui-time/sync/state|push|pull`。桌面和移动客户端分别设置 `SUI_TIME_SYNC_BASE_URL`、`VITE_SUI_TIME_SYNC_BASE_URL` 为服务 origin（例如 `http://127.0.0.1:8787`），不附加路径；生产值为 `https://laoshi.chat`，最终请求为 `https://laoshi.chat/api/v1/...`。桌面原生请求不受浏览器 CORS 约束，同源主站页面无需跨域授权，其他 H5 页面需在 `CORS_ORIGINS` 配置实际页面 origin。
+默认监听 `127.0.0.1:8787`。公共认证为 `/api/v1/auth/register|login|logout|me`，岁岁时光同步为 `/api/v1/sui-time/sync/state|push|pull`；首页访问统计为 `/api/v1/stats/visit|summary`，只保存匿名访客哈希和聚合访问量，不保存原始 IP 或 User-Agent。桌面和移动客户端分别设置 `SUI_TIME_SYNC_BASE_URL`、`VITE_SUI_TIME_SYNC_BASE_URL` 为服务 origin（例如 `http://127.0.0.1:8787`），不附加路径；生产值为 `https://laoshi.chat`，最终请求为 `https://laoshi.chat/api/v1/...`。桌面原生请求不受浏览器 CORS 约束，同源主站页面无需跨域授权，其他 H5 页面需在 `CORS_ORIGINS` 配置实际页面 origin。
 
 客户端继续优先读写本地数据，Go 负责认证和跨设备同步；提醒由设备本地运行。服务端数据库不会在启动时自动迁移。生产前置、完整包和重启要求见部署说明第 7 节。
 
@@ -71,6 +71,7 @@ SITE_URL=https://laoshi.chat RELEASE_ID=20261022-001 npm run package:deploy
 - `available` 必须提供平台下载项（含字节大小，可附安装提示）；`soon` 表示安装包准备中，`unavailable` 表示暂未提供。下载项只接受 `https://package.laoshi.chat` 的匿名直链，不展示源码或 GitHub 入口。
 - 未收录截图的作品不渲染截图分区；更新安装包后先上传 OSS，再同步版本、下载项和大小。
 - `npm run check:downloads` 只读核对直链、文件大小与 `updateManifest`；CI 每周及手动运行，不阻断正常构建。
+- 在线原型静态托管在 `public/prototype/coscool/` 与 `public/prototype/sui-time/`；课思库来自 `Coscool/docs/prototype/index.html` 并改为本地图标路径，岁岁时光由 `../sui-time/desktop-client` 执行 `npx vite build --base=/prototype/sui-time/` 后将 `dist/` 复制到该目录。
 - 更新后重新构建并发布，不用修改数据库。
 
 ## 常用命令

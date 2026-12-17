@@ -12,8 +12,10 @@ import (
 	"time"
 
 	"github.com/emperorStorm/Laoshi/server/db/migrations"
+	"github.com/emperorStorm/Laoshi/server/internal/modules/stats"
 	"github.com/emperorStorm/Laoshi/server/internal/modules/suitime"
 	"github.com/emperorStorm/Laoshi/server/internal/platform"
+	"github.com/go-chi/chi/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
@@ -58,8 +60,12 @@ func main() {
 		os.Exit(1)
 	}
 
-	api := suitime.New(pool, cfg, logger)
-	handler := platform.Middleware(cfg, logger, api.Routes())
+	apiRoutes := suitime.New(pool, cfg, logger).Routes()
+	statsRoutes := stats.New(pool, logger).Routes()
+	root := chi.NewRouter()
+	root.Handle("/api/v1/stats/*", statsRoutes)
+	root.Handle("/*", apiRoutes)
+	handler := platform.Middleware(cfg, logger, root)
 	server := &http.Server{
 		Addr:              cfg.Addr,
 		Handler:           handler,

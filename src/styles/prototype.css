@@ -407,6 +407,12 @@ ol {
   text-transform: uppercase;
 }
 
+.hero-foot .visit-stats {
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
 /* --------------------------------------------------------------- buttons */
 
 .btn {
@@ -757,44 +763,6 @@ ol {
 
 .card-sep {
   color: var(--line);
-}
-
-.card-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 16px;
-  padding-top: 16px;
-  border-top: 1px solid var(--line-soft);
-  pointer-events: auto;
-  position: relative;
-  z-index: 2;
-}
-
-.card-detail {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  min-height: 40px;
-  padding: 0 14px;
-  border-radius: 4px;
-  font-size: 12.5px;
-  line-height: 1;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
-}
-
-.card-detail {
-  color: var(--ink);
-  background: transparent;
-  border: 1px solid var(--line);
-}
-
-.card-detail:hover {
-  background: var(--paper);
-  border-color: rgba(33, 29, 24, 0.32);
 }
 
 /* ---------------------------------------------------------------- ledger */
@@ -1575,7 +1543,13 @@ ol {
   }
 
   .hero-foot {
+    flex-wrap: wrap;
     margin-top: 30px;
+  }
+
+  .hero-foot .visit-stats {
+    order: 3;
+    flex-basis: 100%;
   }
 
   .section-head {
@@ -1624,10 +1598,6 @@ ol {
 
   .card-platforms {
     margin-top: 18px;
-  }
-
-  .card-actions {
-    margin-top: 14px;
   }
 
   .ledger-wrap {
@@ -1771,10 +1741,6 @@ ol {
   .filter {
     flex: 1 1 45%;
   }
-
-  .card-actions .card-detail {
-    flex: 1 1 auto;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1801,9 +1767,7 @@ ol {
   .site-header,
   .hero-aside,
   .hero-foot,
-  .works-toolbar,
-  .card-actions,
-  .drawer,
+  .works-toolbar,  .drawer,
   .skip-link {
     display: none !important;
   }

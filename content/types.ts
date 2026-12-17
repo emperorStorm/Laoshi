@@ -29,5 +29,6 @@ export interface Work {
   logoAlt: string
   shots: { src: string; alt: string; width: number; height: number }[]
   download: WorkDownload
+  previewUrl?: string
   updateManifest?: string
 }

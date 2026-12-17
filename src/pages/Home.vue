@@ -1,17 +1,18 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { works } from '../../content/works'
 import WorkCard from '../components/WorkCard.vue'
-import WorkPreview from '../components/WorkPreview.vue'
 import AboutSection from '../components/AboutSection.vue'
 import { useSeo } from '../seo'
 import { formatFileSize } from '../downloads'
+import { fetchStats, type StatsSummary } from '../stats'
 useSeo('个人软件作品集', '师说 Laoshi 是学习、实践与分享中的个人软件作品集，收录课思库、智链中枢、岁岁时光、岁音、岁岁食光小厨房、岁影与滑溜溜。终身求知，以诚对话。', '/')
 const active = ref('all')
 const filters = [{ key: 'all', label: '全部' }, { key: 'desktop', label: '桌面端' }, { key: 'mobile', label: '移动端' }, { key: 'service', label: 'Web 服务' }]
 const filtered = computed(() => works.filter(work => active.value === 'all' || work.category === active.value))
 const downloadable = computed(() => works.flatMap(work => work.download.status === 'available' ? [{ work, items: work.download.items }] : []))
-const preview = ref<InstanceType<typeof WorkPreview>>()
+const stats = ref<StatsSummary | null>(null)
+onMounted(async () => { stats.value = await fetchStats() })
 const platforms = new Set(works.flatMap(work => work.platforms).filter(platform => platform !== 'API').map(platform => platform.startsWith('Web') ? 'Web' : platform)).size
 </script>
 <template>
@@ -35,7 +36,7 @@ const platforms = new Set(works.flatMap(work => work.platforms).filter(platform 
         <p class="hero-aside-note">EST. 2026 · LEARN & SHARE</p>
       </aside>
     </div>
-    <div class="container hero-foot"><span>Keep learning. Connect through dialogue.</span><span>向下浏览 ↓</span></div>
+    <div class="container hero-foot"><span>Keep learning. Connect through dialogue.</span><span v-if="stats" class="visit-stats">今日 {{ stats.todayViews }} 次浏览 · 累计 {{ stats.totalVisitors }} 位访客</span><span>向下浏览 ↓</span></div>
   </section>
   <section id="works" class="section works" aria-labelledby="works-title">
     <div class="container">
@@ -50,7 +51,7 @@ const platforms = new Set(works.flatMap(work => work.platforms).filter(platform 
         </div>
         <p class="filter-status" aria-live="polite">显示 {{ filtered.length }} 件作品</p>
       </div>
-      <div class="works-grid"><WorkCard v-for="work in filtered" :key="work.slug" :work="work" :index="works.indexOf(work)" @preview="preview?.open($event)" /></div>
+      <div class="works-grid"><WorkCard v-for="work in filtered" :key="work.slug" :work="work" :index="works.indexOf(work)" /></div>
     </div>
   </section>
   <section v-if="downloadable.length" id="downloads" class="section downloads" aria-labelledby="downloads-title">
@@ -76,5 +77,4 @@ const platforms = new Set(works.flatMap(work => work.platforms).filter(platform 
     </div>
   </section>
   <AboutSection />
-  <WorkPreview ref="preview" />
 </template>

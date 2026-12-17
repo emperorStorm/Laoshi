@@ -10,6 +10,12 @@ for (const work of works) {
   for (const key of ['nameZh', 'nameEn', 'version', 'tagline', 'summary', 'logoAlt'] as const) assert(work[key].trim(), `${label} ${key} 不能为空`)
   assert(['desktop', 'mobile', 'service'].includes(work.category), `${label} category 无效`)
   assert(work.features.length && work.platforms.length && work.stack.length, `${label} 功能、平台和技术栈不能为空`)
+  if (work.previewUrl) {
+    const url = new URL(work.previewUrl)
+    assert(url.protocol === 'https:' && url.hostname === 'laoshi.chat' && url.pathname.startsWith('/prototype/'), `${label} previewUrl 必须使用自有域名原型路径`)
+    assert(!url.username && !url.password && !url.search && !url.hash, `${label} previewUrl 不得包含凭据、查询或片段`)
+    assert(existsSync(resolve('public', url.pathname.slice(1), 'index.html')), `${label} previewUrl 对应的原型不存在 ${work.previewUrl}`)
+  }
   assert(!/github|获取源码|在线原型|前往仓库/i.test(JSON.stringify(work)), `${label} 不得包含 GitHub 或源码入口文案`)
   const download = work.download
   assert(['available', 'soon', 'unavailable'].includes(download.status), `${label} download.status 无效`)

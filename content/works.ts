@@ -37,7 +37,8 @@ export const works: Work[] = [
         ],
         note: 'Windows 与 macOS 安装包由本站直接提供。'
       },
-      updateManifest: oss('coscool/latest.json')
+      updateManifest: oss('coscool/latest.json'),
+      previewUrl: 'https://laoshi.chat/prototype/coscool/'
     },
     {
       slug: 'linkwisehub',
@@ -74,7 +75,7 @@ export const works: Work[] = [
       slug: 'sui-time',
       nameZh: '岁岁时光',
       nameEn: 'sui-time',
-      version: '0.7.15',
+      version: '0.7.16',
       category: 'desktop',
       categoryLabel: '桌面端',
       localFirst: true,
@@ -104,13 +105,14 @@ export const works: Work[] = [
       download: {
         status: 'available',
         items: [
-          { label: 'Windows x64 安装程序', url: oss('sui-time/releases/v0.7.15/_0.7.15_x64-setup.exe'), size: 4611230 },
-          { label: 'macOS（Apple 芯片）', url: oss('sui-time/releases/v0.7.15/_0.7.15_aarch64.app.tar.gz'), size: 7300893, hint: '解压后将 .app 移入“应用程序”。' },
-          { label: 'Android APK', url: oss('sui-time/releases/v0.7.15/sui-time-0.7.15-android.apk'), size: 31333360 }
+          { label: 'Windows x64 安装程序', url: oss('sui-time/releases/v0.7.16/_0.7.16_x64-setup.exe'), size: 4612704 },
+          { label: 'macOS（Apple 芯片）', url: oss('sui-time/releases/v0.7.16/_0.7.16_aarch64.app.tar.gz'), size: 7302878, hint: '解压后将 .app 移入“应用程序”。' },
+          { label: 'Android APK', url: oss('sui-time/releases/v0.7.16/sui-time-0.7.16-android.apk'), size: 31333362 }
         ],
         note: '提供 Windows、macOS 与 Android 安装包；数据优先保存在本机。'
       },
-      updateManifest: oss('sui-time/latest.json')
+      updateManifest: oss('sui-time/latest.json'),
+      previewUrl: 'https://laoshi.chat/prototype/sui-time/'
     },
     {
       slug: 'suimelody',

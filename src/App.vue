@@ -1,17 +1,19 @@
 <script setup lang="ts">
 import { ref, watch, onMounted, onUnmounted } from 'vue'
 import { useRoute } from 'vue-router'
+import { recordVisit } from './stats'
 const route = useRoute()
 const menuOpen = ref(false)
 const toggle = ref<HTMLButtonElement>()
 watch(() => route.fullPath, () => { menuOpen.value = false })
+watch(() => route.path, path => { recordVisit(path) })
 function closeMenu(event: KeyboardEvent | MouseEvent) {
   if (event instanceof KeyboardEvent && event.key === 'Escape' && menuOpen.value) {
     menuOpen.value = false
     toggle.value?.focus()
   } else if (event instanceof MouseEvent && !(event.target as Element).closest('.site-header')) menuOpen.value = false
 }
-onMounted(() => { document.addEventListener('keydown', closeMenu); document.addEventListener('click', closeMenu) })
+onMounted(() => { recordVisit(route.path); document.addEventListener('keydown', closeMenu); document.addEventListener('click', closeMenu) })
 onUnmounted(() => { document.removeEventListener('keydown', closeMenu); document.removeEventListener('click', closeMenu) })
 </script>
 <template>
