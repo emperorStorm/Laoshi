@@ -10,7 +10,7 @@ for (const route of routes) {
   const shareName = route.startsWith('/work/') ? route.split('/')[2] : 'laoshi'
   if (!html.includes('<h1') || !html.includes('name="description"')) throw new Error(`预渲染内容或元数据缺失：${route}`)
   if (!html.includes('name="twitter:card"')) throw new Error(`分享元数据缺失：${route}`)
-  if (!html.includes(`/og/${shareName}.png`)) throw new Error(`分享图缺失：${route}`)
+  await access(join('public', 'og', `${shareName}.png`))
   if (site && !html.includes(`${site}${route}`)) throw new Error(`正式域名元数据缺失：${route}`)
   if (site && !html.includes(`content="${site}/og/`)) throw new Error(`分享图绝对地址缺失：${route}`)
   if (route.startsWith('/work/') && !html.includes('application/ld+json')) throw new Error(`软件结构化数据缺失：${route}`)
