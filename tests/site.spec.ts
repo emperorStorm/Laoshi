@@ -44,10 +44,20 @@ test('所有详情、关于、旧深链与无效地址', async ({ page }) => {
       const links = page.locator('.work-actions .download-links a')
       await expect(links).toHaveCount(work.download.items.length)
       expect(await links.evaluateAll(anchors => anchors.map(anchor => anchor.getAttribute('href')))).toEqual(work.download.items.map(item => item.url))
+      await expect(links.first()).toContainText(/MB|KB/)
+      await expect(links.first()).toHaveAttribute('aria-label', /在新窗口打开/)
+      await expect(page.locator('.work-download')).toBeVisible()
+      if (work.download.items.some(item => item.hint)) await expect(page.locator('.download-hints')).toContainText('解压后将 .app 移入“应用程序”')
     } else {
       await expect(page.locator('.work-actions a')).toHaveCount(0)
-      await expect(page.locator('.download-status')).toBeVisible()
+      await expect(page.locator('.work-download')).toHaveCount(0)
+      await expect(page.locator('.work-download-status')).toBeVisible()
     }
+    await expect(page.locator('.shot-empty')).toHaveCount(0)
+    if (work.shots.length === 0) await expect(page.getByRole('heading', { name: '界面一览' })).toHaveCount(0)
+    else await expect(page.getByRole('heading', { name: '界面一览' })).toBeVisible()
+    const jsonLd = await page.locator('script[type="application/ld+json"]').textContent()
+    expect(JSON.parse(jsonLd!)).toMatchObject({ '@type': 'SoftwareApplication', name: work.nameZh, softwareVersion: work.version })
   }
   await page.goto('/about/')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('关于师说')
@@ -65,6 +75,13 @@ test('所有详情、关于、旧深链与无效地址', async ({ page }) => {
 test('手机菜单、减少动效与布局', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 })
   await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/work/sui-time/')
+  const box = async (selector: string) => {
+    const rect = await page.locator(selector).boundingBox()
+    if (!rect) throw new Error(`未找到布局元素：${selector}`)
+    return rect
+  }
+  expect((await box('.work-download')).y).toBeLessThan((await box('.work-main')).y)
   await page.goto('/')
   const menu = page.getByRole('button', { name: '打开菜单', exact: true })
   await expect(menu).toBeVisible()
@@ -96,7 +113,12 @@ test('桌面布局、下载区与无脚本预渲染', async ({ page, browser }) 
   await expect(page.locator('.ledger tbody tr')).toHaveCount(downloadable.length)
   expect(await page.locator('.ledger .ledger-link').evaluateAll(anchors => anchors.map(anchor => anchor.getAttribute('href')))).toEqual(downloadable.flatMap(work => work.download.status === 'available' ? work.download.items.map(item => item.url) : []))
   await page.getByRole('button', { name: '快速预览岁岁时光', exact: true }).click()
+  const drawer = page.getByRole('dialog')
   await expect(page.locator('.drawer-actions .download-links a')).toHaveCount(3)
+  await expect(page.locator('.drawer-actions .download-links a').first()).toContainText('MB')
+  await expect(drawer.getByRole('heading', { name: '能力清单' })).toHaveCount(0)
+  await expect(drawer.getByRole('heading', { name: '关键词' })).toBeVisible()
+  await expect(drawer.locator('.shot-list figure')).toHaveCount(1)
   await page.keyboard.press('Escape')
   await page.screenshot({ path: '/tmp/laoshi-app-desktop.png', fullPage: true })
   if (!process.env.TEST_URL) {

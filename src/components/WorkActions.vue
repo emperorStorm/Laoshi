@@ -1,17 +1,19 @@
 <script setup lang="ts">
 import type { Work } from '../../content/types'
-defineProps<{ work: Work }>()
+import { formatFileSize } from '../downloads'
+defineProps<{ work: Work; compact?: boolean }>()
 </script>
 <template>
-  <section v-if="work.download.status === 'available'" class="work-actions" aria-label="下载">
-    <h2 class="drawer-label">下载 <span>DOWNLOADS</span></h2>
+  <section v-if="work.download.status === 'available'" class="work-actions" :class="{ 'is-compact': compact }" aria-label="下载">
+    <h2 v-if="!compact" class="drawer-label">下载 <span>DOWNLOADS</span></h2>
     <div class="download-links">
-      <a v-for="item in work.download.items" :key="item.url" class="btn btn-primary" :href="item.url" target="_blank" rel="noopener noreferrer" :aria-label="`下载${work.nameZh} ${item.label}`">{{ item.label }} ↓</a>
+      <a v-for="item in work.download.items" :key="item.url" class="btn btn-primary download-link" :href="item.url" target="_blank" rel="noopener noreferrer" :aria-label="`下载${work.nameZh} ${item.label}，${formatFileSize(item.size)}，在新窗口打开`">
+        <span class="download-label">{{ item.label }}</span><span class="download-meta">{{ formatFileSize(item.size) }} · 在新窗口打开 ↓</span>
+      </a>
     </div>
-    <p class="drawer-action-note">{{ work.download.note }}</p>
-  </section>
-  <section v-else class="work-actions work-actions-empty" aria-label="下载状态">
-    <p class="download-status">{{ work.download.status === 'soon' ? '安装包准备中' : '暂未提供下载' }}</p>
-    <p class="drawer-action-note">{{ work.download.note }}</p>
+    <p v-if="!compact" class="drawer-action-note">{{ work.download.note }}</p>
+    <ul v-if="!compact && work.download.items.some(item => item.hint)" class="download-hints">
+      <li v-for="item in work.download.items.filter(item => item.hint)" :key="item.url"><strong>{{ item.label }}</strong>{{ item.hint }}</li>
+    </ul>
   </section>
 </template>

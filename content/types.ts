@@ -1,6 +1,8 @@
 export interface WorkDownloadItem {
   label: string
   url: string
+  size: number
+  hint?: string
 }
 
 export type WorkDownload =
@@ -27,4 +29,5 @@ export interface Work {
   logoAlt: string
   shots: { src: string; alt: string; width: number; height: number }[]
   download: WorkDownload
+  updateManifest?: string
 }

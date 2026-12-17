@@ -9,7 +9,7 @@
   --paper-deep: #ede3d2;
   --ink: #211d18;
   --ink-2: #5c5448;
-  --muted: #8c8274;
+  --muted: #756c5f;
   --cinnabar: #b33a2b;
   --cinnabar-deep: #8e2b20;
   --pine: #2e5a4c;
@@ -336,7 +336,7 @@ ol {
 .hero-stats dt {
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
 }
@@ -402,8 +402,8 @@ ol {
   border-top: 1px solid var(--line-soft);
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 9px;
-  letter-spacing: 0.18em;
+  font-size: 11px;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
@@ -562,7 +562,7 @@ ol {
 
 .filter span {
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 11px;
   color: var(--muted);
   transition: color 0.18s ease;
 }
@@ -585,7 +585,7 @@ ol {
 .filter-status {
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
@@ -703,8 +703,8 @@ ol {
   margin-top: 5px;
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.1em;
+  font-size: 11px;
+  letter-spacing: 0.08em;
 }
 
 .card-en span {
@@ -731,9 +731,9 @@ ol {
   color: var(--ink-2);
   border: 1px solid var(--line-soft);
   border-radius: 2px;
-  font-size: 10.5px;
+  font-size: 11px;
   line-height: 1.6;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
 }
 
 .card-platforms {
@@ -751,7 +751,7 @@ ol {
 .card-category {
   color: var(--accent);
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.12em;
 }
 
@@ -816,7 +816,7 @@ ol {
   padding: 15px 24px;
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 400;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -873,7 +873,7 @@ ol {
   display: block;
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size: 11px;
   font-style: normal;
   letter-spacing: 0.08em;
 }
@@ -890,7 +890,7 @@ ol {
   display: block;
   margin-top: 2px;
   color: var(--muted);
-  font-size: 10.5px;
+  font-size: 11px;
 }
 
 .ledger-version {
@@ -1116,7 +1116,7 @@ ol {
   border-top: 1px solid var(--line-soft);
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.12em;
 }
 
@@ -1214,7 +1214,7 @@ ol {
 .drawer-kicker {
   color: var(--accent);
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.16em;
 }
 
@@ -1362,43 +1362,9 @@ ol {
   padding: 8px 12px;
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 9px;
-  letter-spacing: 0.08em;
+  font-size: 11px;
+  letter-spacing: 0.04em;
   border-top: 1px solid var(--line-soft);
-}
-
-.shot-empty {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 170px;
-  padding: 28px;
-  text-align: center;
-  background: var(--card);
-  border: 1px dashed var(--line);
-  border-radius: 4px;
-}
-
-.shot-empty span {
-  color: var(--accent);
-  font-family: var(--font-mono);
-  font-size: 8px;
-  letter-spacing: 0.24em;
-}
-
-.shot-empty p {
-  font-family: var(--font-zh);
-  font-size: 15px;
-  letter-spacing: 0.08em;
-}
-
-.shot-empty small {
-  max-width: 24em;
-  color: var(--muted);
-  font-size: 11.5px;
-  line-height: 1.7;
 }
 
 .drawer-actions {
@@ -1422,7 +1388,7 @@ ol {
   width: 100%;
   color: var(--muted);
   font-size: 11px;
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
 @keyframes panel-in {
@@ -1712,7 +1678,7 @@ ol {
     flex: 0 0 auto;
     color: var(--muted);
     font-family: var(--font-mono);
-    font-size: 8px;
+    font-size: 11px;
     letter-spacing: 0.18em;
     text-transform: uppercase;
   }

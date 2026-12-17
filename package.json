@@ -1,6 +1,6 @@
 {
   "name": "laoshi",
-  "version": "1.2.4",
+  "version": "1.2.5",
   "private": true,
   "type": "module",
   "engines": {
@@ -14,7 +14,9 @@
     "preview": "tsx scripts/preview.ts",
     "test:e2e": "playwright test",
     "package:deploy": "npm run build && node scripts/package-deploy.mjs",
-    "package:deploy:api": "npm run build && INCLUDE_API=1 node scripts/package-deploy.mjs"
+    "package:deploy:api": "npm run build && INCLUDE_API=1 node scripts/package-deploy.mjs",
+    "check:downloads": "tsx scripts/check-downloads.ts",
+    "generate:og": "tsx scripts/generate-og.mjs"
   },
   "dependencies": {
     "@unhead/vue": "^2.0.0",

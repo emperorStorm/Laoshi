@@ -5,6 +5,7 @@ import WorkCard from '../components/WorkCard.vue'
 import WorkPreview from '../components/WorkPreview.vue'
 import AboutSection from '../components/AboutSection.vue'
 import { useSeo } from '../seo'
+import { formatFileSize } from '../downloads'
 useSeo('个人软件作品集', '师说 Laoshi 是学习、实践与分享中的个人软件作品集，收录课思库、智链中枢、岁岁时光、岁音、岁岁食光小厨房、岁影与滑溜溜。终身求知，以诚对话。', '/')
 const active = ref('all')
 const filters = [{ key: 'all', label: '全部' }, { key: 'desktop', label: '桌面端' }, { key: 'mobile', label: '移动端' }, { key: 'service', label: 'Web 服务' }]
@@ -65,7 +66,7 @@ const platforms = new Set(works.flatMap(work => work.platforms).filter(platform 
           <tbody>
             <tr v-for="{ work, items } in downloadable" :key="work.slug">
               <td data-label="作品"><RouterLink class="ledger-product" :to="`/work/${work.slug}/`"><img :src="work.logo" alt="" width="34" height="34" loading="lazy"><span><strong>{{ work.nameZh }}</strong><em>{{ work.nameEn }}</em></span></RouterLink></td>
-              <td data-label="平台与文件"><div class="ledger-actions"><a v-for="item in items" :key="item.url" class="ledger-link" :href="item.url" target="_blank" rel="noopener noreferrer" :aria-label="`下载${work.nameZh} ${item.label}`">{{ item.label }} ↓</a></div></td>
+              <td data-label="平台与文件"><div class="ledger-actions"><a v-for="item in items" :key="item.url" class="ledger-link" :href="item.url" target="_blank" rel="noopener noreferrer" :aria-label="`下载${work.nameZh} ${item.label}，${formatFileSize(item.size)}，在新窗口打开`">{{ item.label }} · {{ formatFileSize(item.size) }} ↓</a></div></td>
               <td data-label="版本"><span class="ledger-version">v{{ work.version }}</span></td>
             </tr>
           </tbody>

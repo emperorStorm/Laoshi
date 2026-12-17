@@ -32,11 +32,12 @@ export const works: Work[] = [
       download: {
         status: 'available',
         items: [
-          { label: 'Windows x64 安装程序', url: oss('coscool/releases/v0.2.3/_0.2.3_x64-setup.exe') },
-          { label: 'macOS（Apple 芯片）', url: oss('coscool/releases/v0.2.3/_0.2.3_aarch64.app.tar.gz') }
+          { label: 'Windows x64 安装程序', url: oss('coscool/releases/v0.2.3/_0.2.3_x64-setup.exe'), size: 5860089 },
+          { label: 'macOS（Apple 芯片）', url: oss('coscool/releases/v0.2.3/_0.2.3_aarch64.app.tar.gz'), size: 7950023, hint: '解压后将 .app 移入“应用程序”。' }
         ],
         note: 'Windows 与 macOS 安装包由本站直接提供。'
-      }
+      },
+      updateManifest: oss('coscool/latest.json')
     },
     {
       slug: 'linkwisehub',
@@ -103,12 +104,13 @@ export const works: Work[] = [
       download: {
         status: 'available',
         items: [
-          { label: 'Windows x64 安装程序', url: oss('sui-time/releases/v0.7.15/_0.7.15_x64-setup.exe') },
-          { label: 'macOS（Apple 芯片）', url: oss('sui-time/releases/v0.7.15/_0.7.15_aarch64.app.tar.gz') },
-          { label: 'Android APK', url: oss('sui-time/releases/v0.7.15/sui-time-0.7.15-android.apk') }
+          { label: 'Windows x64 安装程序', url: oss('sui-time/releases/v0.7.15/_0.7.15_x64-setup.exe'), size: 4611230 },
+          { label: 'macOS（Apple 芯片）', url: oss('sui-time/releases/v0.7.15/_0.7.15_aarch64.app.tar.gz'), size: 7300893, hint: '解压后将 .app 移入“应用程序”。' },
+          { label: 'Android APK', url: oss('sui-time/releases/v0.7.15/sui-time-0.7.15-android.apk'), size: 31333360 }
         ],
         note: '提供 Windows、macOS 与 Android 安装包；数据优先保存在本机。'
-      }
+      },
+      updateManifest: oss('sui-time/latest.json')
     },
     {
       slug: 'suimelody',
@@ -168,10 +170,10 @@ export const works: Work[] = [
       accent: '#478f61',
       accentSoft: '#eaf3ec',
       logo: '/brand/kitchen-mark.svg',
-      logoAlt: '岁岁食光小厨房占位标志',
+      logoAlt: '岁岁食光小厨房标志',
       shots: [
-        { src: '/shots/kitchen-admin.png', alt: '岁岁食光小厨房后台界面', width: 1440, height: 900 },
-        { src: '/shots/kitchen-mobile.png', alt: '岁岁食光小厨房移动端首页', width: 375, height: 812 }
+        { src: '/shots/kitchen-mobile.png', alt: '岁岁食光移动端首页', width: 375, height: 812 },
+        { src: '/shots/kitchen-plan.png', alt: '岁岁食光每日菜单界面', width: 375, height: 812 }
       ],
       download: {
         status: 'soon',
@@ -207,12 +209,13 @@ export const works: Work[] = [
       download: {
         status: 'available',
         items: [
-          { label: 'Windows x64 安装程序', url: oss('suivision/releases/v0.2.1/_0.2.1_x64-setup.exe') },
-          { label: 'macOS（Apple 芯片）', url: oss('suivision/releases/v0.2.1/_0.2.1_aarch64.app.tar.gz') },
-          { label: 'macOS（Intel）', url: oss('suivision/releases/v0.2.1/_0.2.1_x64.app.tar.gz') }
+          { label: 'Windows x64 安装程序', url: oss('suivision/releases/v0.2.1/_0.2.1_x64-setup.exe'), size: 10885981 },
+          { label: 'macOS（Apple 芯片）', url: oss('suivision/releases/v0.2.1/_0.2.1_aarch64.app.tar.gz'), size: 15073792, hint: '解压后将 .app 移入“应用程序”。' },
+          { label: 'macOS（Intel）', url: oss('suivision/releases/v0.2.1/_0.2.1_x64.app.tar.gz'), size: 16699750, hint: '解压后将 .app 移入“应用程序”。' }
         ],
         note: 'Windows 与 macOS 安装包由本站直接提供。'
-      }
+      },
+      updateManifest: oss('suivision/latest.json')
     },
     {
       slug: 'hualiuliu',
@@ -245,7 +248,7 @@ export const works: Work[] = [
       download: {
         status: 'available',
         items: [
-          { label: 'Android APK', url: oss('hua-liuliu/HuaLiuLiu-v1.3.29.apk') }
+          { label: 'Android APK', url: oss('hua-liuliu/HuaLiuLiu-v1.3.29.apk'), size: 28539583 }
         ],
         note: 'Android 7.0 及以上，仅支持 arm64 设备；安装包由本站直接提供。'
       }

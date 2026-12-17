@@ -7,8 +7,13 @@ const site = (process.env.SITE_URL || env.SITE_URL || '').replace(/\/$/, '')
 const routes = ['/', '/about/', ...works.map(work => `/work/${work.slug}/`)]
 for (const route of routes) {
   const html = await readFile(join('dist', route, 'index.html'), 'utf8')
+  const shareName = route.startsWith('/work/') ? route.split('/')[2] : 'laoshi'
   if (!html.includes('<h1') || !html.includes('name="description"')) throw new Error(`预渲染内容或元数据缺失：${route}`)
+  if (!html.includes('name="twitter:card"')) throw new Error(`分享元数据缺失：${route}`)
+  if (!html.includes(`/og/${shareName}.png`)) throw new Error(`分享图缺失：${route}`)
   if (site && !html.includes(`${site}${route}`)) throw new Error(`正式域名元数据缺失：${route}`)
+  if (site && !html.includes(`content="${site}/og/`)) throw new Error(`分享图绝对地址缺失：${route}`)
+  if (route.startsWith('/work/') && !html.includes('application/ld+json')) throw new Error(`软件结构化数据缺失：${route}`)
 }
 await copyFile('dist/404/index.html', 'dist/404.html')
 const escapeXml = (value: string) => value.replace(/[<>&'\"]/g, char => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' })[char]!)
@@ -20,7 +25,7 @@ async function checkAssets(dir: string) {
     if (entry.isDirectory()) await checkAssets(file)
     else if (entry.name.endsWith('.html')) {
       const html = await readFile(file, 'utf8')
-      for (const match of html.matchAll(/(?:src|href)="(\/(?:assets|brand|shots)\/[^"?#]+)(?:[?#][^"]*)?"/g)) await access(join('dist', match[1]))
+      for (const match of html.matchAll(/(?:src|href|content)="(\/(?:assets|brand|shots|og)\/[^"?#]+)(?:[?#][^"]*)?"/g)) await access(join('dist', match[1]))
     }
   }
 }

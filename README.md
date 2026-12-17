@@ -67,9 +67,10 @@ SITE_URL=https://laoshi.chat RELEASE_ID=20261022-001 npm run package:deploy
 ## 内容维护
 
 - 修改 [content/works.ts](content/works.ts) 维护作品、版本、能力和 OSS 下载项；类型在 `content/types.ts`。
-- 品牌图放 `public/brand/`，截图放 `public/shots/`，数据中使用根路径引用。
-- `available` 必须提供平台下载项；`soon` 表示安装包准备中，`unavailable` 表示暂未提供。下载项只接受 `https://package.laoshi.chat` 的匿名直链，不展示源码或 GitHub 入口。
-- 未收录截图的作品保留真实空状态；更新安装包后先上传 OSS 并核对直链可下载，再更新版本与下载项。
+- 品牌图放 `public/brand/`，截图放 `public/shots/`，数据中使用根路径引用；分享图由 `npm run generate:og` 生成到 `public/og/` 并随仓库提交，构建时不现场生成。
+- `available` 必须提供平台下载项（含字节大小，可附安装提示）；`soon` 表示安装包准备中，`unavailable` 表示暂未提供。下载项只接受 `https://package.laoshi.chat` 的匿名直链，不展示源码或 GitHub 入口。
+- 未收录截图的作品不渲染截图分区；更新安装包后先上传 OSS，再同步版本、下载项和大小。
+- `npm run check:downloads` 只读核对直链、文件大小与 `updateManifest`；CI 每周及手动运行，不阻断正常构建。
 - 更新后重新构建并发布，不用修改数据库。
 
 ## 常用命令
@@ -79,6 +80,8 @@ SITE_URL=https://laoshi.chat RELEASE_ID=20261022-001 npm run package:deploy
 | `npm run dev` | Vite 开发服务器 |
 | `npm run typecheck` | Vue 与 TypeScript 类型检查 |
 | `npm run content:validate` | 作品内容、外链与素材校验 |
+| `npm run check:downloads` | 核对 OSS 下载文件、大小与更新清单版本 |
+| `npm run generate:og` | 重新生成首页与各作品的分享图 |
 | `npm run build` | 完整静态构建与产物检查 |
 | `npm run preview` | 生产产物预览与真实 404 |
 | `npm run test:e2e` | 使用本机 Chrome 验证主要页面和交互（需先构建） |
